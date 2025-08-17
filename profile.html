@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mon Profil – Anime!</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="profile.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script defer src="profile.js"></script>
+  <link rel="icon" type="image/png" href="favicon.png">
+</head>
+<body>
+
+  <!-- ✅ HEADER sticky -->
+  <header class="header">
+    <div class="logo">
+      <a href="index.html">
+        <img src="img/logo.png" alt="Anime! Logo">
+      </a>
+    </div>
+    <nav class="nav-menu">
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="series.html">Séries</a></li>
+        <li><a href="films.html">Films</a></li>
+        <li><a href="profil.html" class="active">Mon Profil</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ✅ HERO SECTION -->
+  <section class="hero hero-profile">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1>Mon Profil</h1>
+      <p>Ton “Espace Personnel“ – historique, favoris et progression, comme un vrai chasseur face à son système.</p>
+    </div>
+  </section>
+
+  <main>
+    <!-- 🔄 SECTION : Reprendre -->
+    <section class="resume-section">
+      <h2 class="fade-up">🔄 Reprendre là où tu t’es arrêté</h2>
+      <div class="resume-grid fade-up" id="resume-grid">
+        <!-- JS : Cartes dynamiques -->
+      </div>
+    </section>
+
+    <!-- ❤️ SECTION : Mes Favoris -->
+    <section class="favoris-section">
+      <h2>❤️ Mes Favoris</h2>
+      <div class="favoris-grid" id="favoris-grid">
+        <!-- JS : Cartes dynamiques -->
+      </div>
+    </section>
+
+    <!-- 📊 SECTION : Stats -->
+    <section class="stats-section">
+      <h2>📊 Tes statistiques</h2>
+      <div class="stats-cards">
+        <div class="stat-card">
+          <i class="fa-solid fa-film"></i>
+          <p id="stat-animes">0</p>
+          <span>Animes vus</span>
+        </div>
+        <div class="stat-card">
+          <i class="fa-solid fa-tv"></i>
+          <p id="stat-episodes">0</p>
+          <span>Épisodes regardés</span>
+        </div>
+        <div class="stat-card">
+          <i class="fa-solid fa-hourglass-half"></i>
+          <p id="stat-heures">0h</p>
+          <span>Heures passées</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ✅ FOOTER identique -->
+  <footer class="site-footer">
+    <div class="footer-top">
+      <div class="footer-section">
+        <h3>QUI SOMMES-NOUS</h3>
+        <p>Anime! est une plateforme de référencement et de catalogage d’animes,
+          proposant un large catalogue et des exclusivités pour les passionnés.
+          Tous les revenus générés par le site seront reversés en soutien à la Palestine.</p>
+      </div>
+      <div class="footer-section">
+        <h3>DMCA</h3>
+        <p>Anime! n’héberge aucune vidéo sur son serveur.
+          En cas de réclamation liée aux droits d’auteur, contactez la plateforme d’hébergement.</p>
+      </div>
+      <div class="footer-section">
+        <h3>CONTACT</h3>
+        <ul>
+          <li><a href="#">Discord</a></li>
+          <li><a href="#">Twitter</a></li>
+        </ul>
+      </div>
+    </div>
+    <hr>
+    <div class="footer-bottom">
+      <div class="footer-logo">
+        <img src="img/logo.png" alt="Logo Anime!">
+      </div>
+      <p>© 2025 Anime! - Tous droits réservés.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

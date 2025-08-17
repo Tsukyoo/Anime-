@@ -1,0 +1,2306 @@
+/* 🌑 RESET DE BASE */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    position: relative;
+    z-index: 1;
+    font-family: Arial, sans-serif;
+    background-color: #000;
+    color: #fff;
+    line-height: 1.5;
+}
+
+/* 🎯 VARIABLES DE COULEURS */
+:root {
+    --vert-neon: #00e676;
+    --gris-foncé: #141414;
+    --blanc: #ffffff;
+}
+
+html, body {
+  overflow-x: hidden;  /* ⛔ bloque tout scroll horizontal */
+}
+
+/* === 🎬 ANIMATIONS HERO DYNAMIQUE === */
+@keyframes heroFadeIn {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes buttonPop {
+  from { transform: scale(0.9); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* 🎯 Header global */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* espace entre logo et hamburger */
+  padding: 10px 50px;
+  background: rgba(0, 0, 0, 0.9);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+/* ✅ Centrer le menu de navigation */
+.nav-menu {
+  flex: 1;
+  display: flex;
+  justify-content: center;  /* ✅ centre la nav au milieu */
+}
+
+.nav-menu ul {
+  list-style: none;
+  display: flex;
+  gap: 40px;  /* espace entre les liens */
+  margin: 0;
+  padding: 0;
+}
+
+.nav-menu ul li a {
+  color: white;
+  font-weight: 500;
+  font-size: 18px;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.nav-menu ul li a:hover {
+  color: #00e676; /* ✅ effet vert au survol */
+}
+
+/* ✅ Hamburger toujours à droite */
+.hamburger {
+  font-size: 24px;
+  color: white;
+  cursor: pointer;
+}
+
+/* 📱 Responsive (mobile) */
+@media (max-width: 768px) {
+  .nav-menu {
+    display: none; /* menu normal masqué sur mobile */
+  }
+}
+
+/* 🎥 HERO SECTION */
+.hero {
+    height: 90vh;
+    width: 100%;
+    background: url('img/hero.jpg') no-repeat center center/cover;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    padding: 60px;
+    margin-top: 80px;   /* espace au-dessus */
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.2));
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 600px;
+}
+
+.hero-content h1 {
+    font-size: 50px;
+    margin-bottom: 20px;
+}
+
+.hero-content p {
+    font-size: 18px;
+    margin-bottom: 20px;
+    color: #ddd;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.btn-info {
+    padding: 12px 25px;
+    font-size: 18px;
+    font-weight: bold;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.btn-info {
+    background-color: rgba(255, 255, 255, 0.2);
+    color: var(--blanc);
+    transition: background-color 0.3s ease;
+}
+
+.btn-info:hover {
+    background-color: rgba(255, 255, 255, 0.4);
+}
+
+/* 📂 CARROUSELS */
+main {
+    margin-top: 100px; /* pour compenser le header fixe */
+    padding: 20px;
+}
+
+.carousel {
+    margin-bottom: 20px; /* 🔽 réduit l’espace entre les sections (avant : 50px) */
+}
+
+main .carousel:first-of-type {
+    margin-top: -130px;  /* ou -50px si tu veux encore plus serré */
+}
+
+.carousel h2 {
+    font-size: 22px;
+    margin-bottom: 15px;
+    padding-left: 10px;
+}
+
+.carousel-container {
+    overflow-y: visible;
+    padding: 0;
+    margin: 0;
+    align-items: flex-start;
+    min-height: 210px;
+}
+
+.carousel-container::-webkit-scrollbar {
+    height: 8px;
+}
+
+.carousel-container::-webkit-scrollbar-thumb {
+    background: var(--vert-neon);
+    border-radius: 4px;
+}
+
+.carousel-container img {
+    width: 200px;
+    border-radius: 5px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+.carousel-container img:hover {
+    transform: scale(1.08);
+    box-shadow: 0px 0px 15px rgba(0, 230, 119, 0.096);
+}
+
+/* 📜 FOOTER */
+footer {
+    text-align: center;
+    padding: 30px;
+    background: var(--gris-foncé);
+    color: #888;
+    font-size: 14px;
+    margin-top: 50px;
+}
+
+/* ✅ Empêche la sélection de texte sur la carte & sur la popup */
+.anime-card,
+.anime-card * ,
+.hover-popup-content,
+.hover-popup-content * {
+    user-select: none;
+    cursor: pointer;
+}
+
+/* ✅ Anime card */
+.anime-card {
+    width: 200px;
+    flex-shrink: 0;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    text-align: center;
+    margin: 0;
+    position: relative; /* la carte devient la “référence” du hover */
+    z-index: 5;
+}
+
+
+/* Image de la carte */
+.anime-card img {
+    width: 100%;
+    border-radius: 5px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: block;
+}
+
+.anime-card:hover img {
+    transform: scale(1.08);
+    box-shadow: 0px 0px 15px rgba(0, 230, 119, 0.096);
+}
+
+/* Titre en dessous */
+.anime-title {
+    margin-top: 5px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    line-height: 1.2em;
+    max-height: 2.4em; 
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    text-align: center;
+
+    /* ✅ AJOUT ICI : lisibilité améliorée */
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.9);
+}
+
+/* ✅ HOVER POPUP EN PREMIER PLAN */
+#hover-popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 999999; /* 🚀 Passe tout au-dessus de la page */
+}
+
+.hover-popup-content {
+    position: absolute;
+    width: 260px;
+    background: #1c1c1c;
+    border-radius: 8px;
+    padding: 10px;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate3d(0, 0, 0) scale(0.8);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    will-change: transform, opacity;
+    box-shadow: 0px 0px 15px rgba(0, 230, 119, 0.13);
+
+    /* 🔥 Au-dessus de tout */
+    z-index: 1000000;
+}
+
+.hover-popup-content img {
+    width: 100%;
+    border-radius: 5px;
+    margin-bottom: 8px;
+}
+
+.hover-popup-content h3 {
+    font-size: 16px;
+    color: var(--vert-neon);
+    margin-bottom: 5px;
+}
+
+.hover-popup-content p {
+    font-size: 12px;
+    color: #ddd;
+}
+
+/* Quand active → visible */
+.hover-popup-content.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Hover de la carte */
+.anime-card:hover {
+    transform: scale(1.08);
+    z-index: 10000; /* 🚀 priorité au-dessus de tout */
+}
+
+/* ✅ IMPORTANT : empêche le scroll vertical inutile */
+.carousel-container {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    overflow-y: hidden;  /* ✅ plus de scroll vertical */
+    scroll-behavior: smooth;
+    padding: 0;
+    margin: 0;
+    align-items: flex-start;  /* ✅ force les cartes en haut */
+    min-height: auto;        /* ✅ plus de hauteur forcée */
+    position: relative;
+}
+
+/* 📦 MODALE (popup pour plus d’infos) */
+.modal {
+    display: none; /* masquée par défaut */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+.modal-content {
+    background: #1c1c1c;
+    padding: 20px;
+    border-radius: 8px;
+    width: 60%;
+    max-width: 800px;
+    color: var(--blanc);
+    position: relative;
+}
+
+.logo img {
+    height: 40px;      /* ✅ taille du logo */
+    width: auto;       /* conserve les proportions */
+    display: block;
+}
+
+/* ✅ OVERLAY ANIME NETFLIX-LIKE */
+.anime-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.95);
+    z-index: 2000;
+    display: none; /* masqué par défaut */
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+}
+
+.anime-overlay-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    width: 90%;
+    max-width: 1400px;
+    color: white;
+}
+
+/* 🎬 Colonne gauche */
+.anime-left {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.anime-logo {
+    max-width: 200px;
+    margin-bottom: 10px;
+}
+
+.overlay-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.overlay-buttons .btn-watch,
+.overlay-buttons .btn-add {
+    padding: 12px 25px;
+    font-size: 16px;
+    border: none;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.overlay-buttons .btn-watch {
+    background: var(--vert-neon);
+    color: black;
+}
+
+.overlay-buttons .btn-add {
+    background: rgba(255,255,255,0.2);
+    color: white;
+}
+
+/* 📺 Colonne droite */
+.anime-right {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.lang-selector {
+    display: flex;
+    gap: 10px;
+}
+
+.video-player {
+    width: 100%;
+    height: 300px;
+    background: black;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.video-player iframe {
+    width: 100%;
+    height: 100%;
+}
+
+.episodes-list {
+    max-height: 300px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 10px;
+    scrollbar-width: none; /* Firefox */
+}
+
+.episodes-list::-webkit-scrollbar {
+    display: none; /* Chrome, Safari */
+}
+
+.episodes-list button {
+    background: rgba(255,255,255,0.1);
+    border: none;
+    padding: 10px;
+    color: white;
+    text-align: left;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.episodes-list button:hover {
+    background: rgba(255,255,255,0.3);
+}
+
+/* ❌ BOUTON FERMER */
+.close-overlay {
+    position: absolute;
+    top: 20px;
+    right: 40px;
+    font-size: 35px;
+    color: white;
+    cursor: pointer;
+}
+
+/* 🎬 HERO */
+.overlay-hero {
+  width: 100%;
+  height: 220px;
+  background-size: cover;
+  background-position: center;
+  border-radius: 15px 15px 0 0;
+  position: relative;
+}
+
+.overlay-hero-text {
+  position: absolute;
+  bottom: 20px;
+  left: 30px;
+  color: white;
+  max-width: 50%;
+  text-shadow: 1px 1px 4px rgba(0,0,0,0.8);
+}
+
+.overlay-hero-text h1 {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.overlay-hero-text p {
+  font-size: 16px;
+  line-height: 1.4em;
+  color: #ddd;
+}
+
+/* ✅ Faux lecteur (cadre noir) */
+iframe {
+    background: black;
+}
+
+.overlay-banner-text h1 {
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+
+.overlay-banner-text p {
+  font-size: 17px;
+  line-height: 1.4em;
+  color: #ddd;
+}
+
+/* 🖼 Bannière recadrée (coupée à 50%) */
+#overlay-hero {
+  width: 100%;
+  height: 350px;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  border-radius: 12px 12px 0 0;
+}
+
+/* 🏗️ NOUVELLE DISPOSITION VIDEO + SYNOPSIS */
+.overlay-content {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 25px;
+    padding: 20px;
+}
+
+/* 🎥 VIDÉO À GAUCHE */
+.overlay-video {
+    flex: 1.5;
+    max-width: 60%;
+}
+
+
+/* ✅ Boutons de saison Netflix-like */
+.season-btn {
+  background: transparent;
+  border: 1px solid white;
+  color: white;
+  padding: 8px 16px;
+  margin: 5px 5px 5px 0;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.season-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.season-btn.active {
+  background: #00e676;
+  border-color: #00e676;
+  color: black;
+}
+
+/* 🌄 IMAGE BANNIÈRE (réduite et bien cadrée) */
+.overlay-banner {
+    width: 100%;
+    height: 250px; /* ✅ tu peux augmenter à 280-300px si tu veux plus d'image visible */
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    top: 0;
+}
+
+.overlay-banner-image {
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  filter: brightness(0.9);
+}
+
+.overlay-banner-text {
+  position: absolute;
+  bottom: 20px;
+  left: 40px;
+  color: white;
+  text-shadow: 1px 1px 6px rgba(0,0,0,0.9);
+  font-size: 28px;
+}
+
+/* 🏗️ Organisation verticale */
+.overlay-main {
+    display: flex;
+    flex-direction: column;  /* ✅ Force tout à se mettre en colonne */
+    gap: 20px;
+    padding: 20px;
+}
+
+/* 🎥 VIDÉO À GAUCHE → PRIORITAIRE */
+.overlay-left {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+/* 🎥 VIDÉO TOUJOURS AU-DESSUS */
+.overlay-left iframe {
+  width: 100%;
+  height: 350px; /* ✅ taille dominante */
+  border-radius: 10px;
+  background: black;
+  position: relative;
+  z-index: 5; /* 🚀 vidéo “au-dessus” de la bannière */
+}
+
+
+/* 📄 SYNOPSIS À DROITE */
+.overlay-right {
+    width: 100%;
+    padding-top: 10px;
+    text-align: left;
+}
+
+.overlay-synopsis {
+  font-size: 16px;
+  line-height: 1.5;
+  color: #ddd;
+}
+
+/* 🔘 LANGUES & LECTEURS */
+.lang-selectors,
+.season-list,
+.episodes-list {
+  z-index: 5;
+  position: relative;
+  display: flex;
+  gap: 10px;
+}
+
+.lang-btn {
+  padding: 8px 16px;
+  border: 1px solid white;
+  background: none;
+  color: white;
+  cursor: pointer;
+}
+
+.lang-btn.active {
+  background: #00e676;
+  color: black;
+  border-color: #00e676;
+}
+
+/* 📂 SAISONS */
+.season-list {
+  margin-top: 10px;
+}
+
+/* 📺 EPISODES */
+.episodes-list {
+  flex: 1;
+  overflow-y: auto;
+  max-height: 300px;
+  padding-right: 5px;
+}
+
+.episodes-list button {
+  width: 100%;
+  padding: 10px;
+  background: #2a2a2a;
+  border-radius: 6px;
+  border: none;
+  color: #fff;
+  text-align: left;
+  cursor: pointer;
+  margin-bottom: 5px;
+}
+
+.episodes-list button:hover,
+.episodes-list button.active-episode {
+  background: #00e676;
+  color: black;
+}
+
+/* ✅ OVERLAY DESIGN NETFLIX-LIKE */
+.anime-overlay {
+    display: none; /* caché par défaut */
+    position: fixed;
+    top: 0;
+    overflow-y: auto;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    scroll-behavior: smooth;
+    justify-content: center;
+    align-items: center;
+    z-index: 99999;
+}
+
+.anime-overlay.show {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-y: auto;
+}
+
+/* ✅ Empêche le scroll du body quand l’overlay est ouvert */
+body.overlay-open {
+  overflow: hidden;
+}
+
+.anime-overlay-inner {
+  width: 90%;
+  max-width: 1200px;
+  background: #141414;
+  border-radius: 15px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  position: relative;
+}
+
+/* 🖼 IMAGE HERO */
+.overlay-hero-image {
+  width: 100%;
+  height: 250px;
+  background-size: cover;
+  background-position: center;
+  border-radius: 15px;
+  position: relative;
+}
+.overlay-hero-image h1 {
+  position: absolute;
+  bottom: 15px;
+  left: 20px;
+  font-size: 32px;
+  text-shadow: 1px 1px 6px rgba(0,0,0,0.9);
+}
+
+/* 🔽 CONTENU BAS */
+.overlay-main {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+/* 🎥 VIDEO À GAUCHE */
+.overlay-left {
+  flex: 2.5;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.overlay-left iframe {
+  width: 100%;
+  height: 400px;
+  border-radius: 10px;
+  background: black;
+}
+
+/* 🔘 CONTROLS */
+.overlay-controls {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+.lang-btns {
+  display: flex;
+  gap: 10px;
+}
+.lang-btn {
+  padding: 8px 16px;
+  border: 1px solid white;
+  background: none;
+  color: white;
+  border-radius: 20px;
+  cursor: pointer;
+}
+.lang-btn.active {
+  background: #00e676;
+  color: black;
+  border-color: #00e676;
+}
+.reader-select {
+    padding: 8px 12px;
+    border-radius: 5px;
+    background: #1e1e1e;       /* ✅ fond sombre */
+    color: #fff;               /* ✅ texte blanc */
+    font-size: 15px;
+    cursor: pointer;
+    appearance: none;          /* ✅ enlève le style par défaut du navigateur */
+    -webkit-appearance: none;
+    -moz-appearance: none;
+}
+
+/* ✅ Option dans le select */
+.reader-select option {
+    background: #1e1e1e;       /* ✅ fond sombre dans le menu déroulant */
+    color: #fff;               /* ✅ texte lisible */
+}
+
+/* 📂 SAISONS */
+.season-list {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.season-btn {
+  background: transparent;
+  border: 1px solid white;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+}
+.season-btn.active {
+  background: #00e676;
+  color: black;
+  border-color: #00e676;
+}
+
+/* 📺 EPISODES */
+.episodes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 300px;
+  overflow-y: auto;
+}
+.episodes-list button {
+  background: #2a2a2a;
+  border: none;
+  padding: 10px;
+  border-radius: 6px;
+  color: white;
+  text-align: left;
+  cursor: pointer;
+}
+.episodes-list button.active-episode,
+.episodes-list button:hover {
+  background: #00e676;
+  color: black;
+}
+
+/* 📜 SYNOPSIS À DROITE */
+.overlay-right {
+  flex: 1;
+  padding: 10px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #ddd;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.anime-card:active {
+    transform: scale(1) !important;
+}
+
+/* 📱 Responsive pour mobile */
+@media (max-width: 768px) {
+  .overlay-main {
+    flex-direction: column; /* ✅ Passe tout en colonne */
+  }
+
+  .overlay-left iframe {
+    height: 220px; /* ✅ Réduit la taille de la vidéo sur mobile */
+  }
+
+  .overlay-right {
+    padding-top: 10px;
+    font-size: 14px;
+  }
+}
+
+#overlay-synopsis {
+  margin-top: 10px;
+  font-size: 16px;
+  color: #ddd;
+  line-height: 1.5;
+}
+
+.active-episode {
+  background: #1DB954 !important;
+  color: black;
+  font-weight: bold;
+}
+
+.season-btn.active {
+  background: #1DB954 !important;
+  border-color: #1DB954;
+  color: black;
+}
+
+/* 🎬 Carte d'épisode style Netflix */
+.episode-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #1e1e1e;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  width: 100%;
+}
+
+.episode-card:hover,
+.episode-card.active-episode {
+  background: var(--vert-neon);
+  color: black;
+}
+
+.episode-thumb {
+  width: 100px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.episode-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.episode-info h4 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.episode-info p {
+  margin: 3px 0 0;
+  font-size: 13px;
+  color: #bbb;
+}
+
+
+/* 🔽 Flèche de scroll et resserrage des espaces */
+
+/* Conteneur des épisodes */
+#episodes-list {
+    position: relative;
+    padding-bottom: 0;       /* plus d’espace inutile */
+    margin-bottom: 0;
+}
+
+/* Boutons d'épisodes : petit écart mais pas énorme */
+#episodes-list button {
+    margin-bottom: 6px;      /* avant ça pouvait être 15-20px */
+}
+
+/* 🔥 Réduction de l’espace sous le synopsis */
+#overlay-synopsis {
+    margin-bottom: 8px;  /* au lieu de 20-30px par défaut */
+}
+
+/* 🔥 Réduction de l’espace sous la liste de saisons */
+#season-list {
+    margin-bottom: 8px; 
+}
+
+/* 🔥 Réduction de l’espace sous le sélecteur de lecteur */
+#reader-select {
+    margin-bottom: 8px; 
+}
+
+/* La flèche de scroll */
+.scroll-arrow {
+    position: absolute;
+    bottom: -20px;           /* colle la flèche juste sous le dernier bouton */
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 26px;
+    color: white;
+    opacity: 0.8;
+    animation: bounce 1.2s infinite;
+    cursor: pointer;
+    z-index: 20;
+}
+
+/* Effet de rebond corrigé */
+@keyframes bounce {
+    0%, 100% {
+        transform: translateX(-50%) translateY(0);
+    }
+    50% {
+        transform: translateX(-50%) translateY(6px);
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .scroll-arrow {
+        font-size: 22px;
+        bottom: -18px;  /* léger ajustement mobile */
+    }
+}
+
+#overlay-synopsis {
+    margin-bottom: 10px; /* 🔥 réduit l’espace sous le synopsis */
+}
+
+/* === MASQUER LA BARRE DE SCROLL === */
+.episodes-list {
+    overflow-y: auto;
+    max-height: 300px;
+    padding-right: 10px;
+    scrollbar-width: none; /* Firefox */
+}
+.episodes-list::-webkit-scrollbar {
+    display: none; /* Chrome & Safari */
+}
+
+/* 🆕 Logo sous le titre de l’overlay */
+.overlay-logo {
+    text-align: center;
+    margin: 3px 0 -23px 0; /* espace au-dessus et en dessous */
+}
+
+.overlay-logo img {
+    max-width: 60px; /* taille raisonnable pour ne pas écraser la vidéo */
+    height: auto;
+    filter: drop-shadow(0px 2px 6px rgba(0,0,0,0.5)); /* petit effet premium */
+    transition: transform 0.3s ease;
+}
+
+.overlay-logo img:hover {
+    transform: scale(1.05);
+}
+
+/* 🎬 MAIN HERO – Style Netflix Premium */
+.main-hero {
+  height: 80vh;
+  width: 100%;
+  background: url('img/hero-bg.png') no-repeat center center/cover;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+  position: relative;
+}
+
+.main-hero::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6); /* ✅ overlay sombre lisible */
+}
+
+.main-hero-content {
+  position: relative;
+  z-index: 2;
+  color: #fff;
+  max-width: 700px;
+}
+
+.main-hero-logo {
+  width: 140px;
+  margin-bottom: 20px;
+}
+
+.main-hero-title {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.main-hero-desc {
+  font-size: 1.2rem;
+  margin-bottom: 25px;
+  color: #ddd;
+}
+
+.main-hero-search {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.main-hero-search input {
+  padding: 12px;
+  width: 280px;
+  border: 2px solid #fff;
+  background: transparent;
+  color: #fff;
+  font-size: 1rem;
+  border-radius: 5px;
+}
+
+.main-hero-search input::placeholder {
+  color: #ccc;
+}
+
+.main-hero-search button {
+  padding: 12px 20px;
+  border: 2px solid #fff;
+  background: transparent;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: bold;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.main-hero-search button:hover {
+  background: #fff;
+  color: #000;
+}
+
+/* 📱 Responsive */
+@media (max-width: 768px) {
+  .main-hero-title { font-size: 2.2rem; }
+  .main-hero-desc { font-size: 1rem; }
+  .main-hero-search {
+    flex-direction: column;
+  }
+  .main-hero-search input { width: 100%; }
+}
+
+/* 🔍 OVERLAY RECHERCHE */
+.search-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.61);
+  display: none; /* masqué par défaut */
+  flex-direction: column;
+  z-index: 99999;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.search-overlay.show {
+  display: flex;
+}
+
+/* 🔝 HEADER DU SEARCH */
+.search-overlay-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.search-overlay-header input {
+  width: 50%;
+  padding: 12px;
+  font-size: 18px;
+  border: none;
+  border-radius: 5px;
+  outline: none;
+}
+
+#search-close-btn {
+  position: absolute;
+  right: 25%;
+  font-size: 32px;
+  cursor: pointer;
+  color: white;
+  margin-left: 15px;
+}
+
+#search-close-btn:hover {
+  color: var(--vert-neon);
+}
+
+/* 🎬 GRILLE DES RÉSULTATS */
+.search-results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 15px;
+}
+
+.search-results-grid .anime-card {
+  width: 100%;
+}
+
+/* 🔍 Loupe reste dans le champ */
+.search-box {
+  position: relative;
+  width: 50%;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 12px 40px 12px 12px; /* espace pour l’icône */
+  font-size: 18px;
+  border: none;
+  border-radius: 5px;
+  outline: none;
+}
+
+.search-box .search-icon {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 18px;
+  color: black;
+  pointer-events: none;
+}
+
+/* ❌ Croix sortie du champ – toujours visible */
+#search-close-btn {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 32px;
+  color: white;
+  cursor: pointer;
+  z-index: 10;
+}
+
+#search-close-btn:hover {
+  color: var(--vert-neon);
+}
+
+/* 📱 Responsive – la croix reste loin du champ */
+@media (max-width: 768px) {
+  .search-box {
+    width: 80%;
+  }
+  #search-close-btn {
+    right: 15px;   /* léger ajustement sur mobile */
+    font-size: 28px;
+  }
+}
+
+/* === 🔥 ANIMATIONS HERO NETFLIX === */
+
+/* Logo qui zoome */
+@keyframes logoZoom {
+  0% { transform: scale(0.5); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* Titre qui glisse du bas */
+@keyframes titleSlide {
+  0% { transform: translateY(30px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+/* Description + boutons qui apparaissent */
+@keyframes fadeInUp {
+  0% { transform: translateY(20px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+/* 📌 Appliquer ces animations au Hero */
+.main-hero-logo {
+  opacity: 0;
+  animation: logoZoom 0.8s ease forwards;
+  animation-delay: 0.2s;
+}
+
+.main-hero-title {
+  opacity: 0;
+  animation: titleSlide 1s ease forwards;
+  animation-delay: 0.5s;
+}
+
+.main-hero-desc {
+  opacity: 0;
+  animation: fadeInUp 1s ease forwards;
+  animation-delay: 0.9s;
+}
+
+.main-hero-search {
+  opacity: 0;
+  animation: logoZoom 0.9s ease forwards;
+  animation-delay: 1.2s;
+}
+
+/* === ANIMATIONS SCROLL SUR LES SECTIONS === */
+
+.carousel {
+  transform: translateY(30px);   /* elles commencent décalées */
+  transition: transform 0.8s ease;
+}
+
+.carousel.show-cards {
+  transform: translateY(0);      /* quand on scrolle → elles reviennent à 0 */
+}
+
+.carousel.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* === 🔥 ANIMATIONS HERO DYNAMIQUE === */
+
+/* Animation du titre */
+@keyframes heroTitleSlide {
+  0% { transform: translateY(20px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+/* Animation du synopsis */
+@keyframes heroSynopsisFade {
+  0% { transform: translateY(10px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+/* Animation des boutons */
+@keyframes heroButtonsPop {
+  0% { transform: scale(0.9); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* ❌ CROIX DE FERMETURE FIXE & CENTRÉE */
+.close-btn {
+  position: fixed;        /* ✅ reste toujours visible même quand on scrolle */
+  top: 20px;              /* ✅ toujours en haut de l’écran */
+  right: 20px;
+  font-size: 40px;
+  font-weight: bold;
+  color: white;
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 999999;        /* ✅ au-dessus de tout */
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+/* Hover effet Netflix */
+.close-btn:hover {
+  background: rgba(30, 133, 16, 0.2);
+  transform: scale(1.1);
+}
+
+/* === ANIMATION OVERLAY === */
+.anime-overlay {
+  opacity: 0;
+  transform: scale(0.98);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  pointer-events: none; /* évite de cliquer quand caché */
+}
+
+.anime-overlay.show {
+  display: flex;
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}
+
+/* === HERO ALÉATOIRE – Animations au scroll === */
+.hero-content h1,
+.hero-content p,
+.hero-buttons {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.hero-content.visible h1 {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.2s;
+}
+
+.hero-content.visible p {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.4s;
+}
+
+.hero-content.visible .hero-buttons {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.6s;
+}
+
+/* === HERO SYNOPSIS LIMITÉ === */
+.hero-content p {
+  display: -webkit-box;
+  -webkit-line-clamp: 6;    /* ✅ limite à 6 lignes */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 95%;
+}
+
+/* ✅ Style commun pour TOUS les boutons Regarder */
+.btn-watch,
+.btn-featured-watch {
+    background: #00e676;   /* ✅ Vert Premium */
+    color: #000;
+    font-weight: bold;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 6px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.3s ease;
+}
+
+.btn-watch:hover,
+.btn-featured-watch:hover {
+    transform: scale(1.05);
+    background-color: #00c853; /* ✅ Vert plus foncé au hover */
+}
+
+/* 🎬 Animations pour le main-hero (même style que hero anime aléatoire) */
+.main-hero-content h1,
+.main-hero-content p,
+.main-hero-search {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.main-hero-content.visible h1 {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.2s;
+}
+
+.main-hero-content.visible p {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.4s;
+}
+
+.main-hero-content.visible .main-hero-search {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.6s;
+}
+
+/* 🌟 Animation pour la section Coup de Cœur du Moment */
+.featured-text h2,
+.featured-text p,
+.featured-text .btn-featured-watch {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+/* Quand la section devient visible */
+.featured-text.visible h2 {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.2s;
+}
+
+.featured-text.visible p {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.4s;
+}
+
+.featured-text.visible .btn-featured-watch {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.6s;
+}
+
+.anime-card {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+}
+
+.anime-card.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.carousel-container .anime-card {
+  opacity: 0;
+  transform: translateX(60px);
+  transition: all 0.6s ease;
+}
+
+.carousel.show-cards .anime-card {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* 🎬 === SEARCH RESULTS GRID === */
+.search-results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 20px;
+  padding: 20px;
+  width: 100%;
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* 🎬 Cartes dans les résultats de recherche */
+.search-results-grid .anime-card {
+  background: #1c1c1c;
+  border-radius: 10px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.search-results-grid .anime-card img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+}
+
+.search-results-grid .anime-card:hover {
+  transform: scale(1.08);
+  box-shadow: 0px 4px 15px rgba(0, 230, 119, 0.164);
+}
+
+/* ✅ Titre coupé à UNE ligne max */
+.search-results-grid .anime-title {
+  padding: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  color: #fff;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.7);
+
+  /* ✅ 1 seule ligne avec ellipse */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 🔍 ✅ Cartes de recherche avec titre propre */
+.search-results-grid .anime-card {
+  opacity: 1 !important;
+  transform: none !important;
+  background: #1c1c1c;
+  border-radius: 10px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+/* ✅ Image de la carte */
+.search-results-grid .anime-card img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  display: block;
+}
+
+/* ✅ Titre bien géré */
+.search-results-grid .anime-title {
+  padding: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  color: #fff;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.7);
+
+  /* ✅ Empêche le titre de prendre plus de 2 lignes */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ✅ Zoom Netflix au hover */
+.search-results-grid .anime-card:hover {
+  transform: scale(1.08);
+  box-shadow: 0px 4px 15px rgba(0, 230, 119, 0.144);
+}
+
+/* 🚫 Empêche le scroll de la page quand la recherche est ouverte */
+body.search-open {
+  overflow: hidden;
+}
+
+/* ✅ Permet de scroller uniquement dans l’overlay de recherche */
+.search-overlay {
+  overflow-y: auto;
+}
+
+.featured-content {
+  opacity: 1;
+  transition: opacity 0.6s ease;
+}
+
+.featured-content.fade-out {
+  opacity: 0;
+}
+
+.featured-content.fade-in {
+  opacity: 1;
+}
+
+.featured-image img,
+.featured-text h2,
+.featured-text p,
+.btn-featured-watch {
+  transition: opacity 0.6s ease;
+}
+
+/* Quand on fade-out → contenu disparaît mais pas le conteneur */
+.fade-out img,
+.fade-out h2,
+.fade-out p,
+.fade-out .btn-featured-watch {
+  opacity: 0;
+}
+
+/* Quand on fade-in → contenu réapparaît */
+.fade-in img,
+.fade-in h2,
+.fade-in p,
+.fade-in .btn-featured-watch {
+  opacity: 1;
+}
+
+/* === 🎯 CAROUSEL COUP DE CŒUR === */
+.featured-anime {
+  width: 145%;
+  overflow: hidden;
+  margin: 40px 0;
+  position: relative;
+}
+
+/* Conteneur des slides */
+.featured-slider {
+  display: flex;
+  transition: transform 0.6s ease;
+  width: 100%;
+}
+
+/* Chaque slide */
+.featured-slide {
+  min-width: 100%;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ✅ Image avec coins légèrement arrondis et fond sombre intégré */
+.featured-slide img {
+  width: 80%;
+  max-width: 750px;
+  border-radius: 10px;
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+}
+
+/* ✅ Dégradé noir sur l’image (pas overlay global) */
+.featured-slide::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80%;
+  max-width: 850px;
+  height: 100%;
+  background: linear-gradient(to top, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0.1) 50%, rgba(0,0,0,0) 100%);
+  border-radius: 10px;
+  z-index: 2;
+}
+
+/* ✅ Empêche le scroll horizontal global */
+body {
+  overflow-x: hidden;
+}
+
+/* ✅ Zone texte - toujours dans la zone */
+.featured-caption {
+  position: absolute;
+  bottom: 25px;
+  left: 6%;
+  width: 65%;
+  max-width: 600px;       /* ✅ On limite la largeur max pour éviter le débordement */
+  color: white;
+  z-index: 3;
+  text-shadow: 1px 1px 6px rgba(0,0,0,0.7);
+  box-sizing: border-box;
+}
+
+/* ✅ Titre */
+.featured-caption h2 {
+  font-size: 28px;
+  margin-bottom: 8px;
+  line-height: 1.2;       /* ✅ Meilleur espacement */
+}
+
+/* ✅ Synopsis limité & bien cadré */
+.featured-caption p {
+  font-size: 16px;
+  margin-bottom: 10px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  white-space: normal;
+  word-wrap: break-word;
+  line-height: 1.4;
+}
+
+/* ✅ Bouton (inchangé, juste pour cohérence) */
+.featured-caption .btn-featured-watch {
+  background: #00e676;
+  color: black;
+  font-weight: bold;
+  padding: 10px;
+  margin-top: 15px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.featured-caption .btn-featured-watch:hover {
+  background: #00c853;
+}
+
+/* ✅ Bulles de navigation */
+.slider-dots {
+  display: flex;
+  justify-content: center;
+  margin-top: 15px;
+  padding: 10px 20px;
+  gap: 30px;
+}
+
+.slider-dot {
+  width: 12px;
+  height: 12px;
+  background: rgba(255,255,255,0.4);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.slider-dot.active {
+  background: #00e676;
+  transform: scale(1.2);
+}
+
+/* 🔍 Suggestions sous la barre de recherche */
+#search-suggestions {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 300px;
+  background: rgba(20, 20, 20, 0.95);
+  border-radius: 8px;
+  margin-top: 8px;
+  z-index: 9999;
+  display: none;
+  flex-direction: column;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+/* Carte suggestion */
+.search-suggestion-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  cursor: pointer;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  transition: background 0.2s ease;
+}
+
+.search-suggestion-card:last-child {
+  border-bottom: none;
+}
+
+.search-suggestion-card:hover {
+  background: rgba(0, 230, 118, 0.1);
+}
+
+/* Miniature */
+.search-suggestion-card img {
+  width: 50px;
+  height: 65px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+/* Titre */
+.search-suggestion-title {
+  font-size: 14px;
+  font-weight: bold;
+  color: white;
+}
+
+/* 🌟 MENU MOBILE STYLE PREMIUM */
+.mobile-menu {
+  position: fixed;
+  top: 0;
+  right: -300px; /* plus large */
+  width: 300px;
+  height: 100%;
+  background: rgba(0,0,0,0.97);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  padding: 30px 20px;
+  transition: right 0.3s ease;
+  z-index: 9999;
+}
+
+.mobile-menu.active {
+  right: 0;
+}
+
+/* 🔍 Barre de recherche dans le menu */
+.mobile-search {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.mobile-search input {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #fff;
+  background: transparent;
+  color: white;
+  border-radius: 5px;
+  font-size: 16px;
+}
+
+.mobile-search input::placeholder {
+  color: #ccc;
+}
+
+.mobile-search button {
+  padding: 10px 12px;
+  background: var(--vert-neon);
+  color: black;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+/* 🌟 Liens du menu */
+.mobile-menu ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.mobile-menu ul li a {
+  font-size: 20px;
+  font-weight: bold;
+  color: white;
+  text-decoration: none;
+  position: relative;
+  padding-bottom: 5px;
+}
+
+/* ✨ Petit trait qui slide au hover */
+.mobile-menu ul li a::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--vert-neon);
+  transition: width 0.3s ease;
+}
+
+.mobile-menu ul li a:hover::after {
+  width: 100%;
+}
+
+/* Effet hover texte */
+.mobile-menu ul li a:hover {
+  color: var(--vert-neon);
+}
+
+
+/* 📱 Responsive : hamburger visible */
+@media (max-width: 768px) {
+    .hamburger {
+        display: block;
+    }
+
+    nav ul { display: none; } /* Cache le menu normal sur mobile */
+}
+
+/* 🎨 FOOTER STYLE PERSONNALISÉ */
+.site-footer {
+  background: linear-gradient(to top, #0a0a0a, #111); /* ✅ dégradé subtil */
+  padding: 40px 20px;
+  color: #ddd;
+  font-family: 'Poppins', sans-serif;
+  text-align: left;
+  border-top: 2px solid rgba(0, 230, 118, 0.2); /* ✅ petit rappel de ton vert premium */
+}
+
+.site-footer h3 {
+  color: #ffffff;
+  font-size: 16px;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.site-footer p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #bbb;
+}
+
+.site-footer .footer-top {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 30px;
+  margin-bottom: 20px;
+}
+
+.site-footer .footer-section {
+  flex: 1;
+  min-width: 200px;
+}
+
+.site-footer ul {
+  list-style: none;
+  padding: 0;
+}
+
+.site-footer ul li {
+  margin-bottom: 8px;
+}
+
+.site-footer ul li a {
+  color: #bbb;
+  text-decoration: none;
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+  position: relative;
+}
+
+.site-footer ul li a::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -2px;
+  left: 0;
+  background: #00e676;
+  transition: width 0.3s ease;
+}
+
+.site-footer ul li a:hover {
+  color: #00e676;
+  text-shadow: 0px 0px 5px rgba(0, 230, 118, 0.4);
+}
+
+.site-footer ul li a:hover::after {
+  width: 100%;
+}
+
+/* 🌟 Ligne de séparation stylisée */
+.site-footer hr {
+  border: none;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(0, 230, 118, 0.3), transparent);
+  margin: 20px 0;
+}
+
+/* 🌟 Footer bottom */
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding-top: 10px;
+}
+
+.footer-logo img {
+  max-width: 80px;
+  filter: drop-shadow(0px 0px 5px rgba(0, 230, 119, 0.082)); /* ✅ petit effet glow */
+  transition: transform 0.3s ease;
+}
+
+.footer-logo img:hover {
+  transform: scale(1.05);
+}
+
+/* 🎯 SECTION CATALOGUE */
+.catalogue-section {
+  padding: 80px 5%;
+  text-align: center;
+  background: #0a0a0a;
+}
+
+.catalogue-title {
+  font-size: 2.5em;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: #fff;
+}
+
+.catalogue-subtitle {
+  font-size: 1.2em;
+  margin-bottom: 40px;
+  color: #bbb;
+}
+
+.catalogue-cards {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.catalogue-card {
+  position: relative;
+  width: 45%;
+  min-width: 300px;
+  border-radius: 20px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.catalogue-card img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.catalogue-card:hover img {
+  transform: scale(1.1);
+  filter: brightness(70%);
+}
+
+.catalogue-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.3);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.catalogue-card:hover .catalogue-overlay {
+  opacity: 1;
+}
+
+.catalogue-overlay h3 {
+  font-size: 2em;
+  margin-bottom: 15px;
+}
+
+.catalogue-overlay button {
+  padding: 12px 25px;
+  border: none;
+  border-radius: 50px;
+  background: #00e676;
+  color: #000;
+  font-weight: bold;
+  font-size: 1em;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.catalogue-overlay button:hover {
+  background: #00ff99;
+}
+
+
+/* 📱 Mobile : affichage direct du titre et bouton */
+@media (max-width: 768px) {
+  .catalogue-card img {
+    filter: brightness(70%); /* toujours un peu assombri pour le texte */
+  }
+
+  .catalogue-overlay {
+    opacity: 1 !important; /* affichage permanent */
+    background: rgba(0, 0, 0, 0.4); /* léger fond noir */
+  }
+
+  .catalogue-card:hover img {
+    transform: none; /* pas de zoom sur mobile */
+  }
+}
+
+/* 🎯 État de départ (invisible + slide bas) */
+.catalogue-title,
+.catalogue-subtitle,
+.catalogue-card {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+/* ✅ Quand l'élément est visible */
+.catalogue-title.show,
+.catalogue-subtitle.show,
+.catalogue-card.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 🌟 Afficher hamburger QUE sur mobile */
+.hamburger {
+  display: none;
+  font-size: 28px;
+  cursor: pointer;
+  color: white;
+}
+
+@media (max-width: 768px) {
+  .hamburger {
+    display: block;
+  }
+  nav ul { 
+    display: none; /* Cache le menu classique */
+  }
+}
+
+/* ❌ Bouton fermer dans le menu mobile */
+.close-menu {
+  font-size: 35px;
+  color: white;
+  cursor: pointer;
+  position: absolute;
+  top: 10px;        /* 🔼 plus haut */
+  right: 15px;      /* 🔼 bien collé au bord droit */
+  z-index: 10001;   /* 🔼 au-dessus de tout */
+  transition: color 0.3s ease;
+}
+
+.close-menu:hover {
+  color: var(--vert-neon);
+}
+
+/* 🔽 Ajoute un petit padding en haut du menu pour ne pas coller la recherche à la croix */
+.mobile-menu {
+  padding-top: 50px; /* ✅ laisse de l’espace pour la croix */
+}
+
+/* 📱 HEADER MOBILE : centrer le bouton Connexion */
+@media (max-width: 768px) {
+    .header {
+        position: relative;
+        height: 70px; /* hauteur fixe du header en mobile */
+    }
+
+    .header .btn-login {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 16px;
+        padding: 8px 16px;
+    }
+
+    /* ✅ On garde le hamburger bien à droite */
+    .header .hamburger {
+        position: absolute;
+        right: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+    }
+
+    /* ✅ Logo aligné à gauche */
+    .header .logo {
+        position: absolute;
+        left: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+    }
+}
+
+/* 🎯 Grille Netflix pour les séries */
+.anime-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 20px;
+  padding: 40px 5%;
+}
+
+/* 🏷 Système de tags */
+.tags-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.tag-btn {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid #00e676;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 14px;
+}
+
+.tag-btn:hover {
+  background: #00e676;
+  color: black;
+}
+
+.tag-btn.active {
+  background: #00e676;
+  color: black;
+}
+
+.filter-btn {
+  padding: 10px 18px;
+  background: transparent;
+  border: 1px solid #00e676;
+  color: #00e676;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s ease;
+
+  /* ✅ Animation fade */
+  opacity: 0;
+  transform: translateY(20px);
+}
+.filter-btn.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.fade-up {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease-out;
+}
+
+.fade-up.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+

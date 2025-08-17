@@ -1,0 +1,662 @@
+/* 🎬 === SERIES PAGE CSS === */
+
+/* 🎬 === HERO SECTION SERIES === */
+.hero-series {
+  height: 60vh;
+  width: 100%;
+  background: url('img/series-hero.png') no-repeat center center/cover;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: white;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* ✅ Overlay noir semi-transparent pour lisibilité */
+.hero-series::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.55);
+}
+
+/* ✅ Conteneur du contenu texte */
+.hero-series .hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+  opacity: 1;
+}
+
+/* 🎥 Animation pour le titre */
+.hero-series h1 {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeTitle 1s ease forwards;
+  animation-delay: 0.3s;
+}
+
+/* 🎥 Animation pour la description */
+.hero-series p {
+  font-size: 1.2rem;
+  color: #ddd;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeDesc 1s ease forwards;
+  animation-delay: 0.8s; /* ✅ Décalage subtil */
+}
+
+/* ✅ Keyframes animations */
+@keyframes fadeTitle {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeDesc {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 📱 Responsive */
+@media (max-width: 768px) {
+  .hero-series h1 {
+    font-size: 2.2rem;
+  }
+  .hero-series p {
+    font-size: 1rem;
+  }
+}
+
+/* ✅ MAIN CONTENT (catalogue) */
+main {
+  margin-top: 50px; /* espace entre le hero et le catalogue */
+  position: relative;
+  z-index: 2;
+  padding: 20px;
+}
+
+/* ✅ FILTRES SECTION */
+.filters-section {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 25px;
+}
+
+.filter-btn {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+  padding: 10px 18px;
+  background: transparent;
+  border: 1px solid #00e676;
+  color: #00e676;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.filter-btn:hover {
+  background: #00e676;
+  color: black;
+}
+
+.filter-btn.active {
+  background: #00e676;
+  color: black;
+  transform: scale(1.05);
+}
+
+/* ✅ GRID DES ANIMES */
+.anime-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 20px;
+  padding: 30px;
+  position: relative;
+  z-index: 3;
+}
+
+/* ✅ Carte Anime */
+.anime-card {
+    width: 100%; /* ✅ prend toute la largeur de la colonne */
+    max-width: 200px; /* ✅ limite la taille sur grand écran */
+    flex-shrink: 0;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    text-align: left;
+    position: relative;
+    z-index: 5;
+    opacity: 0;
+    transform: translateY(30px);
+    box-sizing: border-box; /* ✅ évite tout débordement */
+}
+
+/* ✅ Animation Netflix */
+.anime-card.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.anime-card img {
+    width: 100%;
+    border-radius: 8px;
+    transition: transform 0.3s ease;
+    display: block;
+}
+
+.anime-card:hover img {
+    transform: scale(1.07);
+}
+
+/* ✅ Titre de l’anime */
+.anime-info {
+    margin-top: 8px;
+    padding: 0 5px;
+}
+
+.anime-info h3 {
+    font-size: 16px;
+    font-weight: bold;
+    color: #fff;
+    margin-bottom: 6px;
+    line-height: 1.2em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.anime-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  justify-content: center; /* ✅ centre les tags */
+  margin-top: 6px;
+  max-height: 40px; /* ✅ limite la hauteur */
+  overflow: hidden; /* ✅ cache si trop de tags */
+}
+
+.anime-tags span {
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 50px;
+  background: rgba(0, 230, 118, 0.12);
+  color: #00e676;
+  border: 1px solid rgba(0, 230, 118, 0.4);
+  white-space: nowrap;
+}
+
+/* ✅ Effet premium au hover */
+.anime-card:hover h3 {
+    color: #00e676;
+    transition: color 0.3s ease;
+}
+
+.anime-card h3 {
+  padding: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: center;
+  color: #fff;
+}
+
+/* ✅ PAGINATION */
+.pagination {
+  display: flex;
+  justify-content: center;
+  margin: 30px 0;
+  gap: 10px;
+}
+
+.pagination button {
+  padding: 8px 14px;
+  background: rgba(255,255,255,0.1);
+  border: none;
+  color: white;
+  font-weight: bold;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.pagination button:hover {
+  background: #00e676;
+  color: black;
+}
+
+.pagination button.active {
+  background: #00e676;
+  color: black;
+  transform: scale(1.1);
+}
+
+/* ✅ RESPONSIVE */
+@media (max-width: 768px) {
+  .hero-series h1 {
+    font-size: 2.2rem;
+  }
+
+  .hero-series p {
+    font-size: 1rem;
+  }
+
+  .anime-grid {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 15px;
+    padding: 15px;
+  }
+
+  .anime-card img {
+    height: 200px;
+  }
+  
+  .anime-card {
+    width: 45%;
+    }
+
+    .anime-info h3 {
+    font-size: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+  .anime-grid {
+    grid-template-columns: repeat(1, 1fr); /* ✅ 1 carte par ligne */
+  }
+}
+
+@media (max-width: 768px) {
+  .anime-grid {
+    grid-template-columns: repeat(2, 1fr); /* ✅ 2 cartes par ligne */
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .anime-card {
+    width: 100%; /* ✅ la carte prend toute la largeur de la grille */
+  }
+
+  .anime-card img {
+    height: auto;
+    border-radius: 6px;
+  }
+
+  .anime-info h3 {
+    font-size: 14px;
+  }
+
+  .anime-tags {
+    font-size: 10px;
+    gap: 3px;
+    max-height: 32px;
+  }
+}
+
+
+/* 🎬 Animation Netflix Premium */
+.anime-card {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+}
+
+.anime-card.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ✅ Saison sous chaque carte */
+.anime-seasons {
+  font-size: 12px;
+  color: #aaa;
+  margin-top: 4px;
+  padding: 0 5px;
+}
+
+/* ✅ Overlay Netflix Style */
+.overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.9);
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.overlay-content {
+  background: #111;
+  padding: 20px;
+  border-radius: 10px;
+  max-width: 500px;
+  text-align: center;
+  color: white;
+  position: relative;
+}
+
+.overlay img {
+  width: 100%;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+
+.close-btn {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 28px;
+  color: white;
+  cursor: pointer;
+}
+
+.overlay-tags span {
+  background: rgba(0,230,118,0.2);
+  border: 1px solid rgba(0,230,118,0.5);
+  color: #00e676;
+  font-size: 12px;
+  padding: 5px 8px;
+  margin: 2px;
+  border-radius: 20px;
+  display: inline-block;
+}
+
+/* 🌟 Animation fade-up (input + boutons) */
+.fade-up {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease-out;
+}
+
+.fade-up.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 🎬 Barre de recherche Netflix Premium */
+#search-bar {
+  width: 60%;
+  max-width: 500px;
+  padding: 14px 45px 14px 20px; /* padding droit + espace pour l’icône */
+  border-radius: 50px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(20, 20, 20, 0.9);
+  color: #fff;
+  font-size: 1rem;
+  outline: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+  background-image: url('https://cdn-icons-png.flaticon.com/512/622/622669.png'); /* Icône loupe */
+  background-size: 18px;
+  background-repeat: no-repeat;
+  background-position: right 18px center;
+}
+
+#search-bar::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+  font-weight: 400;
+}
+
+#search-bar:focus {
+  border-color: #00e676;
+  background: rgba(30, 30, 30, 0.95);
+  box-shadow: 0 0 12px rgba(0, 230, 119, 0.24);
+  transform: scale(1.02);
+}
+
+.anime-tags span {
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 50px;
+  background: rgba(0, 230, 118, 0.15);
+  color: #00e676;
+  border: 1px solid rgba(0, 230, 118, 0.4);
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+/* ✅ OVERLAY ANIME NETFLIX-LIKE */
+.anime-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    overflow-y: auto;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    scroll-behavior: smooth;
+    justify-content: center;
+    align-items: center;
+    z-index: 99999;
+}
+.anime-overlay.show {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-y: auto;
+}
+
+body.overlay-open {
+  overflow: hidden;
+}
+
+.anime-overlay-inner {
+  width: 90%;
+  max-width: 1200px;
+  background: #141414;
+  border-radius: 15px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  position: relative;
+}
+
+/* 🖼 IMAGE HERO */
+.overlay-hero {
+  width: 100%;
+  height: 250px;
+  background-size: cover;
+  background-position: center;
+  border-radius: 15px;
+  position: relative;
+}
+
+.overlay-hero h1 {
+  position: absolute;
+  bottom: 15px;
+  left: 20px;
+  font-size: 32px;
+  text-shadow: 1px 1px 6px rgba(0,0,0,0.9);
+}
+
+/* 🔘 Boutons de langues */
+.lang-btn {
+  padding: 8px 16px;
+  border: 1px solid white;
+  background: none;
+  color: white;
+  border-radius: 20px;
+  cursor: pointer;
+}
+.lang-btn.active {
+  background: #00e676;
+  color: black;
+  border-color: #00e676;
+}
+
+/* 📂 Boutons de saisons */
+.season-btn {
+  background: transparent;
+  border: 1px solid white;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+}
+.season-btn.active {
+  background: #00e676;
+  color: black;
+  border-color: #00e676;
+}
+
+/* 🎬 Carte d'épisode style Netflix */
+.episode-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #1e1e1e;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  width: 100%;
+}
+
+.episode-card:hover,
+.episode-card.active-episode {
+  background: var(--vert-neon);
+  color: black;
+}
+
+.episode-thumb {
+  width: 100px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.episode-info h4 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.episode-info p {
+  margin: 3px 0 0;
+  font-size: 13px;
+  color: #bbb;
+}
+
+/* ❌ BOUTON FERMER */
+.close-btn {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  font-size: 40px;
+  font-weight: bold;
+  color: white;
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 999999;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.close-btn:hover {
+  background: rgba(30, 133, 16, 0.2);
+  transform: scale(1.1);
+}
+
+#scroll-indicator {
+  transition: opacity 0.4s ease;
+}
+
+/* 🎬 === HERO SECTION FILMS === */
+.hero-films {
+  height: 60vh;
+  width: 100%;
+  background: url('img/films-hero.png') no-repeat center center/cover;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: white;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* ✅ Overlay noir semi-transparent */
+.hero-films::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.55);
+}
+
+/* ✅ Contenu texte */
+.hero-films .hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+  opacity: 1;
+}
+
+/* 🎥 Animation pour le titre */
+.hero-films h1 {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeTitle 1s ease forwards;
+  animation-delay: 0.3s;
+}
+
+/* 🎥 Animation pour la description */
+.hero-films p {
+  font-size: 1.2rem;
+  color: #ddd;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeDesc 1s ease forwards;
+  animation-delay: 0.8s;
+}
+
+/* ✅ Réutilisation des keyframes de la page séries */
+@keyframes fadeTitle {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeDesc {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 📱 Responsive */
+@media (max-width: 768px) {
+  .hero-films h1 {
+    font-size: 2.2rem;
+  }
+  .hero-films p {
+    font-size: 1rem;
+  }
+}

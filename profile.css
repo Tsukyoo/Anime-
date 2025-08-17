@@ -1,0 +1,228 @@
+/* 🎬 HERO SECTION PROFIL */
+.hero-profile {
+    height: 90vh;
+    width: 100%;
+    background: url('img/profile-hero.jpg') no-repeat center center/cover;
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 60px;
+    margin-top: 80px;   /* espace au-dessus */
+}
+.hero-profile::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.65);
+}
+.hero-profile .hero-content {
+  position: relative;
+  z-index: 2;
+}
+.hero-profile h1 {
+  font-size: 3rem;
+  margin-bottom: 10px;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeInUp 1s ease forwards;
+}
+.hero-profile p {
+  font-size: 1.2rem;
+  color: #ddd;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeInUp 1s ease forwards;
+  animation-delay: 0.4s;
+}
+
+/* ✅ SECTIONS */
+section {
+  padding: 40px;
+  color: white;
+}
+section h2 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+  color: #00e676;
+}
+
+/* 🎯 GRILLES */
+.resume-grid, .favoris-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 20px;
+}
+
+/* 🎞 CARTES ANIME */
+.anime-card {
+  background: #111; /* ✅ fond gris très foncé (au cas où l'image ne charge pas) */
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative; /* important pour overlay */
+  width: 200px;
+  height: 250px;
+}
+/* 🎞 IMAGE DE LA CARTE */
+.anime-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;  /* ✅ force l’image à s’afficher */
+  position: relative;
+  z-index: 1;
+}
+
+.anime-card:hover {
+  transform: scale(1.05);
+}
+
+/* 📊 BARRE DE PROGRESSION */
+.progress-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 5px;
+  background: #00e676;
+  transition: width 0.3s ease;
+}
+
+/* 📊 STATS */
+.stats-cards {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  text-align: center;
+}
+.stat-card {
+  background: #1c1c1c;
+  border-radius: 12px;
+  padding: 20px;
+  width: 180px;
+  box-shadow: 0 4px 12px rgba(0, 230, 119, 0.034);
+}
+.stat-card i {
+  font-size: 30px;
+  color: #00e676;
+  margin-bottom: 10px;
+}
+.stat-card p {
+  font-size: 2rem;
+  margin: 5px 0;
+}
+.stat-card span {
+  font-size: 1rem;
+  color: #aaa;
+}
+
+/* 🔥 Animations */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+
+/* 🎬 OVERLAY TEXTE SUR LA CARTE */
+.resume-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(to top, rgba(0,0,0,0.95), rgba(0,0,0,0));
+  color: white;
+  z-index: 2; /* ✅ overlay au-dessus de l’image */
+}
+
+.resume-overlay h4 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.resume-overlay p {
+  margin: 3px 0 0;
+  font-size: 0.85rem;
+  color: #ddd;
+}
+
+/* 🎬 Overlay sur les cartes de l’historique */
+.anime-card {
+  position: relative;
+}
+
+.resume-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(to top, rgba(0,0,0,0.9), rgba(0,0,0,0));
+  color: white;
+  z-index: 2;
+}
+
+.resume-overlay h4 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.resume-overlay p {
+  margin: 3px 0 0;
+  font-size: 0.85rem;
+  color: #ddd;
+}
+
+.anime-card:hover img {
+  filter: brightness(70%);
+  transition: filter 0.3s ease;
+}
+
+/* ✅ Corrige le hero du profil pour qu'il monte jusqu'au header */
+.hero-profile {
+    margin-top: -80px; /* pousse l'image derrière le header sticky */
+}
+
+/* 🔥 Animation d'apparition façon Netflix */
+.fade-up {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+/* ✅ Quand visible */
+.fade-up.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 🎯 GRILLES sur desktop et tablette */
+.resume-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px; /* plus d’espace entre les cartes */
+}
+
+/* 📱 Mobile : carrousel slidable */
+@media (max-width: 768px) {
+  .resume-grid {
+    display: flex;
+    gap: 12px;
+    scroll-behavior: smooth;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 10px;
+  }
+
+  /* cache la barre de scroll pour un rendu premium */
+  .resume-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* ✅ Les cartes s’alignent bien */
+  .anime-card {
+    flex: 0 0 75%;  /* chaque carte prend 75% de la largeur de l’écran */
+    scroll-snap-align: start;
+  }
+}

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anime!</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="progress.js"></script>
+    <script defer src="script.js"></script>
+    <link rel="icon" type="image/png" href="favicon.png">
+</head>
+<body>
+    <!-- 🔝 HEADER FIXE -->
+<header class="header">
+    <div class="logo">
+        <a href="index.html">
+            <img src="img/logo.png" alt="Anime! Logo">
+        </a>
+    </div>
+    <nav class="nav-menu">
+        <ul>
+            <li><a href="">Accueil</a></li>
+            <li><a href="series.html">Séries</a></li>
+            <li><a href="films.html">Films</a></li>
+            <li><a href="profile.html">Mon Profil</a></li>
+        </ul>
+    </nav>
+
+    <!-- 🌟 Hamburger Menu -->
+<div class="hamburger">
+    <i class="fas fa-bars"></i>
+</div>
+
+
+
+<!-- 🌟 Menu Mobile -->
+<div class="mobile-menu" id="mobile-menu">
+    <!-- ❌ Bouton fermer -->
+    <span class="close-menu" id="close-menu">&times;</span>
+
+    <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="series.html">Séries</a></li>
+        <li><a href="films.html">Films</a></li>
+        <li><a href="planning.html">Planning</a></li>
+        <li><a href="profile.html">Mon Profil</a></li>
+    </ul>
+</div>
+</header>
+
+    <!-- 🆕 HERO PRINCIPAL STYLE NETFLIX -->
+<section class="main-hero">
+  <div class="main-hero-content">
+    <img src="img/logo.png" alt="Logo Anime!" class="main-hero-logo">
+    <h1 class="main-hero-title">Découvrez des milliers d’animes en streaming</h1>
+    <p class="main-hero-desc">VOSTFR, VF et exclusivités – toujours mis à jour pour vous.</p>
+    <div class="main-hero-search">
+  <input type="text" id="main-search" placeholder="Rechercher un anime...">
+  <button id="main-search-btn">Rechercher</button>
+</div>
+
+<!-- 🆕 Suggestions sous la barre de recherche -->
+<div id="search-suggestions"></div>
+</section>
+
+<!-- 🌟 COUP DE CŒUR DU MOMENT – CAROUSEL -->
+<section class="featured-anime">
+  <div class="featured-slider" id="featured-slider"></div>
+  <div class="slider-dots" id="slider-dots"></div>
+</section>
+
+    <!-- 📂 LISTES DE CATÉGORIES -->
+    <main>
+        <section class="carousel">
+            <h2>Anime Populaires</h2>
+            <div class="carousel-container" id="popular-list"></div>
+        </section>
+
+        <section class="carousel">
+            <h2>Dernières Sorties</h2>
+            <div class="carousel-container" id="new-list"></div>
+        </section>
+
+            <!-- 🎥 HERO SECTION -->
+    <section class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 id="hero-title">Titre de l’anime</h1>
+            <p id="hero-synopsis">Un synopsis rapide de l’anime principal affiché ici...</p>
+            <div class="hero-buttons">
+                <button class="btn-watch">▶ Regarder</button>
+            </div>
+        </div>
+    </section>
+
+        <section class="carousel">
+            <h2>VOSTFR</h2>
+            <div class="carousel-container" id="vostfr-list"></div>
+        </section>
+
+        <section class="carousel">
+            <h2>VF</h2>
+            <div class="carousel-container" id="vf-list"></div>
+        </section>
+    </main>
+
+    <!-- 🎯 SECTION REDIRECTION CATALOGUE -->
+<section class="catalogue-section">
+  <h2 class="catalogue-title">Envie de tout voir ?</h2>
+  <p class="catalogue-subtitle">Parcourez notre collection complète d’animes et de films.</p>
+
+  <div class="catalogue-cards">
+    <!-- 🟦 Carte Séries -->
+    <div class="catalogue-card">
+      <img src="img/catalogue-series.jpg" alt="Catalogue Séries">
+      <div class="catalogue-overlay">
+        <h3>Séries</h3>
+        <button onclick="window.location.href='series.html'">Voir toutes les séries</button>
+      </div>
+    </div>
+
+    <!-- 🟥 Carte Films -->
+    <div class="catalogue-card">
+      <img src="img/catalogue-films.jpg" alt="Catalogue Films">
+      <div class="catalogue-overlay">
+        <h3>Films</h3>
+        <button onclick="window.location.href='films.html'">Voir tous les films</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+    <!-- 📜 FOOTER -->
+    <footer class="site-footer">
+  <div class="footer-top">
+    <div class="footer-section">
+    <h3>QUI SOMMES-NOUS</h3>
+    <p>Anime! est une plateforme de référencement et de catalogage d’animes, 
+    proposant un large catalogue et des exclusivités pour les passionnés. 
+    Nous n’hébergeons aucun contenu vidéo sur nos serveurs. 
+    Tous les revenus générés par le site seront reversés en soutien à la Palestine.</p>
+  </div>
+
+    <div class="footer-section">
+      <h3>DMCA</h3>
+      <p>Anime! n’héberge aucune vidéo sur son serveur. 
+      En cas de réclamation liée aux droits d’auteur, veuillez contacter directement la plateforme d’hébergement concernée.</p>
+    </div>
+
+    <div class="footer-section">
+      <h3>CONTACT</h3>
+      <ul>
+        <li><a href="#">Discord</a></li>
+        <li><a href="#">Twitter</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <hr>
+
+  <div class="footer-bottom">
+    <div class="footer-logo">
+      <img src="img/logo.png" alt="Logo Anime!">
+    </div>
+    <p>© 2025 Anime! - Tous droits réservés.</p>
+  </div>
+</footer>
+
+    <!-- ✅ POP-UP HOVER GLOBAL -->
+    <div id="hover-popup">
+        <div class="hover-popup-content" id="hover-popup-content">
+            <img id="hover-img" src="" alt="">
+            <h3 id="hover-title"></h3>
+            <p id="hover-synopsis"></p>
+        </div>
+    </div>
+
+<!-- 🎬 OVERLAY NETFLIX STYLE (identique accueil) -->
+<div class="anime-overlay" id="anime-overlay">
+  <div class="anime-overlay-inner">
+    <span id="close-overlay" class="close-btn">×</span>
+    <div class="overlay-banner" id="overlay-hero">
+      <div class="overlay-banner-text">
+        <h1 id="overlay-title"></h1>
+      </div>
+    </div>
+    <div class="overlay-main">
+      <div class="overlay-left">
+        <iframe id="episode-player" frameborder="0" allowfullscreen></iframe>
+        <div class="overlay-controls">
+          <div class="lang-btns">
+            <button class="lang-btn active" data-lang="VOSTFR">VOSTFR</button>
+            <button class="lang-btn" data-lang="VF">VF</button>
+          </div>
+          <select id="reader-select" class="reader-select"></select>
+        </div>
+        <div class="season-list" id="season-list"></div>
+        <div class="episodes-list" id="episodes-list"></div>
+      </div>
+      <div id="scroll-indicator" class="scroll-indicator">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#00ff88" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </div>
+      <div class="overlay-logo">
+        <img src="img/logo.png" alt="Logo de l'anime">
+      </div>
+      <div class="overlay-right">
+        <p id="overlay-synopsis"></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="hamburger.js"></script>
+</body>
+</html>
